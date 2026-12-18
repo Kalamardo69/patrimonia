@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Servidor autosuficiente (.next/standalone/server.js) para despliegues:
+  // incluye solo los node_modules necesarios en producción.
+  output: "standalone",
   // La vista previa se sirve tras un gateway con otro dominio: permitir
   // ese origen para HMR/recursos en desarrollo.
   allowedDevOrigins: ["*.space-z.ai"],

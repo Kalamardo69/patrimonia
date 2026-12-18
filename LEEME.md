@@ -17,7 +17,8 @@ inmuebles y préstamos**, con precios en tiempo real vía Yahoo Finance.
 # 1. Instalar dependencias
 npm install
 
-# 2. Crear la base de datos (SQLite, se crea al instante)
+# 2. Configurar variables de entorno y crear la base de datos
+cp .env.example .env        # opcional: si no creas .env, se usa prisma/dev.db
 npx prisma db push
 
 # 3. Construir y arrancar
@@ -31,6 +32,18 @@ para ver la app en acción con 8 posiciones y precios reales.
 > Alternativa rápida en desarrollo: `npm run dev`
 > (en tu máquina local funciona sin problema; solo da problemas detrás de
 > ciertos proxies/iframes).
+
+### Servidor standalone (autocontenido)
+
+`bash scripts/build-prod.sh` compila y deja en `.next/standalone/` un servidor
+autosuficiente con solo los módulos necesarios. Se arranca con:
+
+```bash
+DATABASE_URL="file:/ruta/absoluta/a/tu.db" node .next/standalone/server.js
+```
+
+Es el formato que usan los despliegues (Docker, VPS, etc.): no necesita
+`node_modules` completo ni `.env` (las variables se exportan al arrancar).
 
 ## Instalársela en el móvil (PWA)
 
@@ -80,14 +93,24 @@ patrimonia/
 
 ## Datos y almacenamiento
 
-- **Base de datos**: SQLite en `prisma/dev.db` (se crea con `prisma db push`).
-  Las cuentas de la base incluida aquí empiezan vacías: la tuya se crea al
-  registrarte. Las contraseñas se guardan con hash bcrypt.
+- **Base de datos**: SQLite. Por defecto en `prisma/dev.db` (se crea con
+  `prisma db push`); configurable con `DATABASE_URL` en `.env`
+  (usa rutas absolutas: la CLI de Prisma y el servidor compilado resuelven
+  las relativas contra directorios distintos). Las contraseñas se guardan
+  con hash scrypt.
 - **Sesión**: cookie `HttpOnly` + token Bearer de respaldo en el navegador,
   para que funcione tanto en pestaña normal como embebida.
 - **Precios**: Yahoo Finance (cripto, acciones, ETFs) con reconexión
   automática; los activos manuales (inmuebles, préstamos, fondos) mantienen
   el valor introducido.
+
+## Por qué GitHub Pages no sirve para esta app
+
+GitHub Pages solo sirve archivos estáticos. Patrimonia necesita un
+**servidor Node.js** en marcha (las rutas `/api/*`, la base de datos y las
+sesiones se ejecutan en el servidor). Para publicarla necesitas un hosting
+que ejecute Node: Vercel (con base de datos externa), Render, Railway, un
+VPS… o el modo standalone descrito arriba (`node .next/standalone/server.js`).
 
 ## Tecnologías
 
