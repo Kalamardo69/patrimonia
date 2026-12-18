@@ -1,0 +1,24 @@
+{
+  "name": "Patrimonia · Tu patrimonio en tiempo real",
+  "short_name": "Patrimonia",
+  "description": "Sigue todas tus inversiones en un solo lugar: criptomonedas, acciones, ETFs, fondos, inmuebles y préstamos, con precios en tiempo real.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06090f",
+  "theme_color": "#06090f",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
